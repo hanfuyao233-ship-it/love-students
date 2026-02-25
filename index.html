@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ETF Compound Interest Simulator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(106, 54, 54, 0.1);
+            width: 350px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0 15px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f1f8ff;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>ETF Compound Interest Simulator</h2>
+
+    <label>Monthly Investment ($)</label>
+    <input type="number" id="monthlyInvestment" placeholder="e.g. 500">
+
+    <label>Annual Return Rate (%)</label>
+    <input type="number" id="annualReturn" placeholder="e.g. 8">
+
+    <label>Investment Years</label>
+    <input type="number" id="years" placeholder="e.g. 20">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculate() {
+    let monthlyInvestment = parseFloat(document.getElementById("monthlyInvestment").value);
+    let annualReturn = parseFloat(document.getElementById("annualReturn").value) / 100;
+    let years = parseFloat(document.getElementById("years").value);
+
+    if (isNaN(monthlyInvestment) || isNaN(annualReturn) || isNaN(years)) {
+        document.getElementById("result").innerHTML = "Please fill in all fields.";
+        return;
+    }
+
+    let months = years * 12;
+    let monthlyRate = annualReturn / 12;
+    let total = 0;
+
+    for (let i = 0; i < months; i++) {
+        total = (total + monthlyInvestment) * (1 + monthlyRate);
+    }
+
+    let invested = monthlyInvestment * months;
+    let profit = total - invested;
+
+    document.getElementById("result").innerHTML = `
+        <strong>Total Invested:</strong> $${invested.toFixed(2)}<br>
+        <strong>Final Value:</strong> $${total.toFixed(2)}<br>
+        <strong>Total Profit:</strong> $${profit.toFixed(2)}
+    `;
+}
+</script>
+
+</body>
+</html>
